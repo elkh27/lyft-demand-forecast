@@ -1,6 +1,6 @@
 FROM python:3.11-slim
 
-# لایت‌جی‌بی‌ام در لینوکس به این کتابخانه نیاز داره (معادل libomp مک)
+# LightGBM on Linux needs the OpenMP runtime (libomp on macOS)
 RUN apt-get update \
     && apt-get install -y --no-install-recommends libgomp1 \
     && rm -rf /var/lib/apt/lists/*

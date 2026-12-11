@@ -93,16 +93,24 @@ The dashboard holds no model; it only calls the API. Both services run in Docker
 ## Project structure
 
 ```
+├── src/lyft_demand/            # the pipeline, as an installable package
+│   ├── config.py               # paths, feature list, split dates (one place)
+│   ├── data/                   # download, monthly aggregation, zone x hour panel, weather
+│   ├── features.py             # calendar, holiday and lag features
+│   ├── modeling/train.py       # baselines, LightGBM training, error analysis
+│   ├── metrics.py              # WAPE, MAE, RMSE
+│   └── serving_data.py, geo.py # small files the API and dashboard serve
+├── analysis/                   # exploratory scripts behind the figures and experiments
 ├── app/main.py                 # FastAPI service
 ├── dashboard/app.py            # Streamlit dashboard
 ├── models/lgbm_demand.txt      # trained model
 ├── serving/                    # features for Oct–Dec 2025, zone lookup, zone shapes
-├── tests/test_api.py           # API tests + model accuracy regression test
-├── day1_explore.py … day4_*.py # pipeline, analysis, features, training, experiments
-├── Dockerfile                  # API image
-├── Dockerfile.dashboard        # dashboard image
-├── docker-compose.yml
-└── .github/workflows/ci.yml    # tests + Docker builds on every push
+├── tests/                      # API tests, pipeline tests, model accuracy regression test
+├── Makefile                    # make data / features / train / test / lint
+├── pyproject.toml              # package, pytest and ruff settings
+├── .pre-commit-config.yaml     # ruff + file checks on every commit
+├── Dockerfile, Dockerfile.dashboard, docker-compose.yml
+└── .github/workflows/ci.yml    # lint, tests and Docker builds on every push
 ```
 
 ## Run locally
@@ -113,15 +121,22 @@ docker compose up --build
 
 Dashboard: http://localhost:8501 · API docs: http://localhost:8000/docs
 
-Run the tests:
+Development setup and tests:
 
 ```bash
-pip install -r requirements-dev.txt
-pytest -v
+make install   # package + pipeline + dev tools, and the git hooks
+make test
+make lint
+```
+
+Rebuild everything from the raw TLC data (about an hour, ~1 GB of disk at any time):
+
+```bash
+make all       # data -> features -> train -> serving files
 ```
 
 The tests include a **regression test** that fails if model accuracy drifts from the expected WAPE, which catches silent errors such as a wrong model file or broken features.
 
 ## Tech stack
 
-Python · SQL (DuckDB) · pandas · LightGBM · GeoPandas · Plotly · FastAPI · Streamlit · Docker / Docker Compose · pytest · GitHub Actions · Render
+Python · SQL (DuckDB) · pandas · LightGBM · GeoPandas · Plotly · FastAPI · Streamlit · Docker / Docker Compose · pytest · ruff · pre-commit · GitHub Actions · Render

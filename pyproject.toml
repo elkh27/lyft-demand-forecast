@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lyft-demand"
+version = "1.1.0"
+description = "Day-ahead hourly Lyft demand forecasts for NYC taxi zones"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Ellie Khodabandehloo" }]
+dependencies = ["numpy", "pandas"]
+
+[project.optional-dependencies]
+# Everything needed to rebuild the data, features and model from scratch
+pipeline = [
+    "duckdb",
+    "geopandas",
+    "holidays",
+    "lightgbm",
+    "matplotlib",
+    "pyarrow",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+# pycodestyle, pyflakes, import order, bugbear, pyupgrade, numpy rules
+select = ["E", "F", "I", "B", "UP", "NPY"]
+# Long strings (API descriptions, SQL) are clearer unbroken; the formatter wraps code
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+# Analysis scripts are run top to bottom and use upper-case names for constants
+"analysis/*" = ["E402", "N816"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["lyft_demand", "app"]

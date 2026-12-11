@@ -1,7 +1,7 @@
 import numpy as np
 from fastapi.testclient import TestClient
 
-from app.main import app, booster, data, FEATURES
+from app.main import FEATURES, app, booster, data
 
 client = TestClient(app)
 
