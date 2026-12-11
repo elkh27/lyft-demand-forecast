@@ -1,5 +1,6 @@
 -r requirements-api.txt
 -e .
+duckdb
 holidays
 httpx
 pre-commit
