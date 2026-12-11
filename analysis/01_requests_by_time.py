@@ -1,38 +1,28 @@
-import duckdb
+"""Lyft requests by hour of day and by weekday, Q1 2025."""
 
-con = duckdb.connect()
+from lyft_demand.db import get_con
 
-# A view over all Parquet files; data is not loaded into memory
-con.sql("""
-    CREATE VIEW trips AS
-    SELECT * FROM read_parquet('data/fhvhv_tripdata_*.parquet')
-""")
-con.sql("""
-    CREATE VIEW zones AS
-    SELECT * FROM read_csv_auto('data/taxi_zone_lookup.csv')
-""")
+# Views over the Q1 2025 Parquet files; data is not loaded into memory
+con = get_con()
 
-# 1. Columns and their types
-print(con.sql("DESCRIBE trips"))
-
-# 2. Total number of trips
-print(con.sql("SELECT COUNT(*) AS n_trips FROM trips"))
-
-# 3. Share of each company
-print(con.sql("""
+# 1. Requests by hour of day
+print(
+    con.sql("""
     SELECT
         EXTRACT(hour FROM request_datetime) AS hour,
         COUNT(*) AS n_requests
-    From trips
+    FROM trips
     WHERE hvfhs_license_num = 'HV0005'
     GROUP BY hour
     ORDER BY hour
-""").df().to_string())
+""")
+    .df()
+    .to_string()
+)
 
-
-
-
-print(con.sql("""
+# 2. Requests by weekday name
+print(
+    con.sql("""
     SELECT
         dayname(request_datetime) AS day,
         COUNT(*) AS n_requests
@@ -40,11 +30,15 @@ print(con.sql("""
     WHERE hvfhs_license_num = 'HV0005'
     GROUP BY day
     ORDER BY day
-""").df().to_string())
+""")
+    .df()
+    .to_string()
+)
 
 
-# 6. Average Lyft requests per weekday
-print(con.sql("""
+# 3. Average Lyft requests per weekday
+print(
+    con.sql("""
     SELECT
         isodow(request_datetime) AS dow,
         dayname(request_datetime) AS day,
@@ -55,4 +49,7 @@ print(con.sql("""
     WHERE hvfhs_license_num = 'HV0005'
     GROUP BY dow, day
     ORDER BY dow
-""").df().to_string())
+""")
+    .df()
+    .to_string()
+)

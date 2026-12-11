@@ -1,3 +1,7 @@
 -r requirements-api.txt
-pytest
+-e .
+holidays
 httpx
+pre-commit
+pytest
+ruff
