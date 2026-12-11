@@ -36,8 +36,9 @@ except requests.RequestException:
 
 # ---------- Sidebar ----------
 st.sidebar.header("Choose a time")
-day = st.sidebar.date_input("Date", value=date(2025, 11, 14),
-                            min_value=date(2025, 10, 1), max_value=date(2025, 12, 31))
+day = st.sidebar.date_input(
+    "Date", value=date(2025, 11, 14), min_value=date(2025, 10, 1), max_value=date(2025, 12, 31)
+)
 hour = st.sidebar.slider("Hour", 0, 23, 18, format="%d:00")
 ts = datetime.combine(day, time(hour))
 st.sidebar.caption("Forecasts are made one day ahead. Times are New York local time.")
@@ -59,8 +60,9 @@ with tab_map:
     err = (city["total_predicted"] - city["total_actual"]) / city["total_actual"] * 100
     c3.metric("City-wide forecast error", f"{err:+.1f}%")
 
-    layer = st.radio("Show on map", ["Predicted", "Actual", "Error (predicted − actual)"],
-                     horizontal=True)
+    layer = st.radio(
+        "Show on map", ["Predicted", "Actual", "Error (predicted − actual)"], horizontal=True
+    )
     if layer.startswith("Error"):
         col, scale = "error", "RdBu_r"
         m = df["error"].abs().quantile(0.98)
@@ -70,25 +72,36 @@ with tab_map:
         rng = (0, df[["predicted", "actual"]].max().max())
 
     fig = px.choropleth_map(
-        df, geojson=load_geojson(), locations="zone_id",
-        featureidkey="properties.zone_id", color=col,
-        color_continuous_scale=scale, range_color=rng,
-        map_style="carto-positron", zoom=10, center={"lat": 40.70, "lon": -73.92},
-        opacity=0.7, hover_name="zone",
+        df,
+        geojson=load_geojson(),
+        locations="zone_id",
+        featureidkey="properties.zone_id",
+        color=col,
+        color_continuous_scale=scale,
+        range_color=rng,
+        map_style="carto-positron",
+        zoom=10,
+        center={"lat": 40.70, "lon": -73.92},
+        opacity=0.7,
+        hover_name="zone",
         hover_data={"borough": True, "predicted": True, "actual": True, "zone_id": False},
     )
     fig.update_layout(height=650, margin=dict(l=0, r=0, t=0, b=0))
     st.plotly_chart(fig, use_container_width=True)
 
     st.subheader("Busiest zones (predicted)")
-    st.dataframe(df.nlargest(10, "predicted")[["zone", "borough", "predicted", "actual"]],
-                 hide_index=True, use_container_width=True)
+    st.dataframe(
+        df.nlargest(10, "predicted")[["zone", "borough", "predicted", "actual"]],
+        hide_index=True,
+        use_container_width=True,
+    )
 
 # ---------- Tab 2: zone detail ----------
 with tab_zone:
     zones = pd.DataFrame(api_get("/zones"))
-    zones["label"] = (zones["zone_id"].astype(str) + " – " + zones["zone"]
-                      + " (" + zones["borough"] + ")")
+    zones["label"] = (
+        zones["zone_id"].astype(str) + " – " + zones["zone"] + " (" + zones["borough"] + ")"
+    )
     default = int(zones.index[zones["zone_id"] == 161][0])
     label = st.selectbox("Zone", zones["label"], index=default)
     zone_id = int(label.split(" – ")[0])
@@ -103,8 +116,9 @@ with tab_zone:
     c2.metric("Actual (day)", f"{h['actual'].sum():,}")
     c3.metric("Day WAPE", f"{wape:.1f}%")
 
-    long = h.melt(id_vars="hour", value_vars=["predicted", "actual"],
-                  var_name="series", value_name="requests")
+    long = h.melt(
+        id_vars="hour", value_vars=["predicted", "actual"], var_name="series", value_name="requests"
+    )
     fig2 = px.line(long, x="hour", y="requests", color="series", markers=True)
     fig2.add_vline(x=hour, line_dash="dot", line_color="grey")
     fig2.update_layout(height=420, xaxis=dict(dtick=1))
