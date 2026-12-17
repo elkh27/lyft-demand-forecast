@@ -4,7 +4,9 @@
 
 Day-ahead forecasts of **hourly Lyft ride requests for 262 New York City taxi zones**, built on 128 million real Lyft trip records. Includes a SQL data pipeline, a LightGBM forecasting model with time-based evaluation, a REST API and an interactive map dashboard.
 
-**Live demo:** [Dashboard](https://lyft-demand-dashboard.onrender.com) · [API docs](https://lyft-demand-api.onrender.com/docs)*(Free hosting: the first load after a period of inactivity can take about a minute.)*
+**Live demo:** [Dashboard](https://lyft-demand-dashboard.onrender.com) · [API docs](https://lyft-demand-api.onrender.com/docs)
+
+*(Free hosting: the first load after a period of inactivity can take about a minute.)*
 
 ![Dashboard](figures/dashboard.png)
 
@@ -140,3 +142,7 @@ The tests include a **regression test** that fails if model accuracy drifts from
 ## Tech stack
 
 Python · SQL (DuckDB) · pandas · LightGBM · GeoPandas · Plotly · FastAPI · Streamlit · Docker / Docker Compose · pytest · ruff · pre-commit · GitHub Actions · Render
+
+## License
+
+MIT

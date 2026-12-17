@@ -1,7 +1,7 @@
-.PHONY: help install data features train serving all test lint format up
+.PHONY: help install data features train serving all test lint format up publish-check
 
 help:  ## Show this list
-	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  %-10s %s\n", $$1, $$2}'
+	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  %-14s %s\n", $$1, $$2}'
 
 install:  ## Install the package, pipeline and dev tools, and the git hooks
 	pip install -e ".[pipeline]" -r requirements-dev.txt
@@ -38,3 +38,6 @@ format:  ## Fix code style
 
 up:  ## Run the API and dashboard locally in Docker
 	docker compose up --build
+
+publish-check:  ## Is the repository ready to publish?
+	python tools/check_standard.py

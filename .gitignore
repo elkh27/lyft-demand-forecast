@@ -6,3 +6,7 @@ __pycache__/
 .ipynb_checkpoints/
 *.egg-info/
 .ruff_cache/
+
+# Created by streamlit inside the virtual environment
+.agents/
+.claude/
