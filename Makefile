@@ -1,4 +1,4 @@
-.PHONY: help install data features train serving all test lint format up publish-check experiment
+.PHONY: help install data features train serving all test lint format up publish-check experiment analyze
 
 help:  ## Show this list
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  %-14s %s\n", $$1, $$2}'
@@ -27,6 +27,9 @@ all: data features train serving  ## Rebuild everything from raw data
 
 experiment:  ## Cluster zones, run the power analysis and simulate the switchback (~1 min)
 	python -m lyft_demand.experiment.power
+
+analyze:  ## Analyse the simulated experiment: CIs, CUPED, robustness, subgroups
+	python -m lyft_demand.experiment.analyze
 
 test:  ## Run the tests
 	pytest -v

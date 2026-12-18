@@ -1,0 +1,16 @@
+{
+  "lift_pct": 2.37,
+  "ci_95_pct": [
+    1.4,
+    3.33
+  ],
+  "p_value": 0.0,
+  "randomization_p_value": 0.001,
+  "variance_reduction_cuped_pct": 84.5,
+  "ci_width_without_cuped_pct": 4.92,
+  "ci_width_with_cuped_pct": 1.94,
+  "balance_p_value": 0.27,
+  "decision": "launch: CI above 0 and lift at least the +2% threshold (guardrails not simulated)",
+  "true_lift_pct": 3.0,
+  "ci_contains_truth": true
+}

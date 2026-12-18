@@ -1,0 +1,14 @@
+analysis,group,lift_pct,ci_low_pct,ci_high_pct,p_value,n_clusters
+"Balance (pre-period, should be 0)",all,1.0304,-0.8306,2.8914,0.2696,40
+Without CUPED,all,3.357,0.8985,5.8155,0.0087,40
+With CUPED (main result),all,2.366,1.3979,3.3342,0.0,40
+Drop first hour of each block,all,3.1409,1.9558,4.3261,0.0,40
+Week 1,all,2.0158,1.0996,2.932,0.0001,40
+Week 2,all,2.7259,1.1916,4.2603,0.0009,40
+Borough,Queens,1.7109,0.2228,3.1989,0.0292,9
+Borough,Bronx,2.3334,-0.2067,4.8735,0.0613,4
+Borough,Brooklyn,1.6645,0.2884,3.0405,0.0225,11
+Borough,Manhattan,2.6294,0.4249,4.8338,0.0228,15
+Demand tier,low,3.0565,0.8145,5.2985,0.0114,14
+Demand tier,middle,1.3241,-0.1588,2.807,0.0755,13
+Demand tier,high,2.5498,0.7939,4.3058,0.0082,13
