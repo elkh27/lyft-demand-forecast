@@ -7,3 +7,4 @@ pre-commit
 pytest
 ruff
 scipy
+matplotlib
