@@ -26,7 +26,7 @@ Why this metric: it is tied directly to revenue, it can be measured from TLC dat
 
 - **Source:** NYC TLC High Volume For-Hire Vehicle records, Lyft only (`HV0005`), aggregated to zone × hour (the existing pipeline)
 - **Experiment window:** Mon 15 Sep – Sun 28 Sep 2025, two full weeks with no federal holidays
-- **Pre-period for CUPED:** Mon 8 Sep – Sun 21 Sep 2025 (the same hour of the week, one week earlier)
+- **Pre-period for CUPED:** Mon 8 Sep – Sun 14 Sep 2025, the week before the experiment. The covariate of every experiment hour is the same cluster and hour of the week in that week, so it can never contain treated hours
 - **Known problems:** TLC records completed trips only, so unfulfilled requests are invisible. The UN General Assembly (from 22 Sep) affects Midtown traffic in the second week.
 
 ## 4. Approach
@@ -45,8 +45,8 @@ Why this metric: it is tied directly to revenue, it can be measured from TLC dat
 **Analysis:**
 
 1. Difference in means of trips per hour, treated vs control, reported as % lift with a 95% CI
-2. Regression with cluster and hour-of-week fixed effects, standard errors clustered by cluster
-3. CUPED: the covariate is the same cluster and block one week earlier
+2. Regression with cluster and block (time) fixed effects, standard errors clustered by cluster
+3. CUPED: the covariate is the same cluster and hour of the week in the pre-period
 4. Randomization inference (re-shuffle the assignment 1,000 times) as a check on the CI
 5. Heterogeneous effects: by borough and by demand tier (top, middle and bottom third of clusters)
 

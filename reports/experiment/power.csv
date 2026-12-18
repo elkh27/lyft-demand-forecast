@@ -1,0 +1,9 @@
+unit,block_hours,cuped,false_positive_rate,power,mde_pct,carryover_bias_pct_points,n_units,n_blocks
+cluster,1,False,0.047,0.79,1.913,-0.327,40,336
+cluster,1,True,0.053,1.0,1.002,-0.293,40,336
+cluster,2,False,0.057,0.53,2.585,-0.123,40,168
+cluster,2,True,0.04,0.997,1.149,-0.154,40,168
+cluster,4,False,0.053,0.347,3.513,-0.139,40,84
+cluster,4,True,0.053,0.99,1.275,-0.08,40,84
+zone,2,False,0.03,0.927,1.623,-0.166,262,168
+zone,2,True,0.053,1.0,0.869,-0.15,262,168
