@@ -1,4 +1,4 @@
-.PHONY: help install data features train serving all test lint format up publish-check
+.PHONY: help install data features train serving all test lint format up publish-check experiment
 
 help:  ## Show this list
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  %-14s %s\n", $$1, $$2}'
@@ -24,6 +24,9 @@ serving:  ## Export the files the API serves
 	python -m lyft_demand.geo
 
 all: data features train serving  ## Rebuild everything from raw data
+
+experiment:  ## Cluster zones, run the power analysis and simulate the switchback (~1 min)
+	python -m lyft_demand.experiment.power
 
 test:  ## Run the tests
 	pytest -v

@@ -20,6 +20,7 @@ pipeline = [
     "lightgbm",
     "matplotlib",
     "pyarrow",
+    "scipy",
 ]
 
 [tool.setuptools.packages.find]

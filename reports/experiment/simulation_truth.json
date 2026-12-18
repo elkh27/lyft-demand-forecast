@@ -1,0 +1,7 @@
+{
+  "true_lift": 0.03,
+  "carryover_share": 0.3,
+  "design": "40 clusters x 2 h blocks",
+  "rows": 13440,
+  "treated_share": 0.5
+}
