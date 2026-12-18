@@ -105,3 +105,46 @@ def test_false_positive_rate_is_close_to_five_percent():
     rng = np.random.default_rng(0)
     p_values = [estimate(trips, assign(40, 14, 2, rng))["p_value"] for _ in range(400)]
     assert 0.02 < np.mean(np.array(p_values) < 0.05) < 0.09
+
+
+def simulated_frame(lift=0.10, days=14, n_clusters=12, seed=3):
+    """A small saved-experiment table, like the one power.py writes."""
+    rng = np.random.default_rng(seed)
+    trips, pre = fake_trips(n_clusters, days, seed), fake_trips(n_clusters, days, seed + 1)
+    treated = assign(n_clusters, days, 2, rng)
+    observed = add_effect(trips, treated, 2, lift, rng)
+    hours = pd.date_range("2025-09-15", periods=days * 24, freq="h")
+    return pd.DataFrame(
+        {
+            "cluster": np.repeat(np.arange(n_clusters), len(hours)),
+            "hour": np.tile(hours, n_clusters),
+            "block": np.tile(np.arange(len(hours)) // 2, n_clusters),
+            "treated": np.repeat(treated, 2, axis=1).ravel(),
+            "n_requests": observed.ravel(),
+            "n_requests_pre": pre.ravel(),
+            "borough": np.repeat(np.where(np.arange(n_clusters) < 6, "A", "B"), len(hours)),
+        }
+    )
+
+
+def test_dropping_the_first_hour_keeps_one_hour_per_block():
+    from lyft_demand.experiment.analyze import to_arrays
+
+    df = simulated_frame()
+    y, x, treated = to_arrays(df)
+    y2, _, treated2 = to_arrays(df, drop_first_hour=True)
+    assert y.shape == y2.shape == (12, 168)
+    np.testing.assert_array_equal(treated, treated2)
+    second_hour = df.sort_values(["cluster", "hour"]).iloc[1]["n_requests"]
+    assert y2[0, 0] == second_hour
+
+
+def test_analysis_finds_a_large_lift_and_balance_is_fine(monkeypatch):
+    from lyft_demand.experiment import analyze
+
+    monkeypatch.setattr(analyze, "N_PERMUTATIONS", 50)
+    results, summary = analyze.analyse(simulated_frame(lift=0.10))
+    assert summary["ci_95_pct"][0] < 10 < summary["ci_95_pct"][1]
+    assert summary["decision"].startswith("launch")
+    assert summary["balance_p_value"] > 0.01
+    assert set(results["group"]) >= {"A", "B", "low", "high"}
